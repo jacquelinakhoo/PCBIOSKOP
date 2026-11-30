@@ -1,3 +1,11 @@
+<?php 
+$query = new App\Models\DataQuery;
+$globalSettings = $query->getWhere('settings', ['SettingID' => 1]);
+
+$siteName = $globalSettings ? $globalSettings->BusinessName : 'CinemaApp';
+$siteIcon = $globalSettings ? $globalSettings->Icon : 'favicon.png';
+$siteLogo = $globalSettings ? $globalSettings->Logo : 'logo.png';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,12 +13,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Sistem Bioskop</title>
+  <title><?= $siteName ?></title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
-  <!-- Favicons -->
-  <link href="{{ asset('assets/img/favicon.png') }}" rel="icon">
+  <!-- Favicons (Dynamic) -->
+  <link href="{{ asset('assets/img/'.$siteIcon) }}" rel="icon">
   <link href="{{ asset('assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
@@ -37,16 +45,15 @@
 
     <div class="d-flex align-items-center justify-content-between">
       <a href="/" class="logo d-flex align-items-center">
-        <img src="{{ asset('assets/img/logo.png') }}" alt="">
-        <span class="d-none d-lg-block">CinemaApp</span>
+        <!-- Dynamic Logo and Name -->
+        <img src="{{ asset('assets/img/'.$siteLogo) }}" alt="Logo">
+        <span class="d-none d-lg-block"><?= $siteName ?></span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
     </div><!-- End Logo -->
 
     <nav class="header-nav ms-auto">
       <ul class="d-flex align-items-center">
-
-        <!-- We removed the static Notifications and Messages to keep it clean -->
 
         <li class="nav-item dropdown pe-3">
 
@@ -65,6 +72,21 @@
             <li>
               <hr class="dropdown-divider">
             </li>
+            
+            <!-- Settings Button (Admin Only) -->
+            <?php if(session('Role') == 'admin') { ?>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="/admin/settings">
+                <i class="bi bi-gear"></i>
+                <span>Website Settings</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <?php } ?>
+
+            <!-- Logout Button -->
             <li>
               <a class="dropdown-item d-flex align-items-center" href="/logout">
                 <i class="bi bi-box-arrow-right"></i>

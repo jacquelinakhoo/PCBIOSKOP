@@ -532,4 +532,53 @@ class CinemaController extends Controller
 
         return view('viewticket', $data);
     }
+
+    public function adminSettings()
+    {
+        if (session('Role') != 'admin') { return redirect('/'); }
+        $query = new DataQuery;
+        $data['settings'] = $query->getWhere('settings', ['SettingID' =>1]);
+        return view('settings', $data);
+    }
+
+    public function processEditSettings(Request $request)
+    {
+        if (session('Role') != 'admin') { return redirect('/'); }
+
+        $request->validate([
+            'BusinessName' => 'required',
+            'Owner' => 'required',
+            'Address' => 'required',
+            'Logo' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'Icon' => 'image|mimes:jpeg,png,jpg|max:2048'
+        ]);
+
+        $query = new DataQuery;
+
+        $settingsData = array(
+            'BusinessName' => $request->input('BusinessName'),
+            'Owner' => $request->input('Owner'),
+            'Address' => $request->input('Address')
+        );
+
+        $fileLogo = $request->file('Logo');
+        if ($fileLogo) {
+            $logo_name = time() . "_" . $fileLogo->getClientOriginalName();
+            $upload_path = 'assets/img';
+            $fileLogo->move($upload_path, $logo_name);
+            $settingsData['Logo'] = $logo_name;
+        }
+
+        $fileIcon = $request->file('Icon');
+        if ($fileIcon) {
+            $icon_name = time() . "_" . $fileIcon->getClientOriginalName();
+            $upload_path = 'assets/img';
+            $fileIcon->move($upload_path, $icon_name);
+            $settingsData['Icon'] = $icon_name;
+        }
+
+        $query->updateRecord('settings', ['SettingID' => 1], $settingsData);
+
+        return redirect()->intended('/admin/settings')->with('success', 'Settings updated successfully!');
+    }
 }

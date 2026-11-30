@@ -1,3 +1,10 @@
+<?php 
+$query = new App\Models\DataQuery;
+$loginSettings = $query->getWhere('settings', ['SettingID' => 1]);
+$loginName = $loginSettings ? $loginSettings->BusinessName : 'CinemaApp';
+$loginLogo = $loginSettings ? $loginSettings->Logo : 'logo.png';
+$loginIcon = $loginSettings ? $loginSettings->Icon : 'favicon.png';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,12 +12,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Login - SistemBioskop</title>
+  <title>Login - <?= $loginName ?></title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
-  <!-- Favicons -->
-  <link href="{{ asset('assets/img/favicon.png') }}" rel="icon">
+  <!-- Favicons (Dynamic) -->
+  <link href="{{ asset('assets/img/'.$loginIcon) }}" rel="icon">
   <link href="{{ asset('assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
@@ -28,14 +35,6 @@
 
   <!-- Template Main CSS File -->
   <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: NiceAdmin
-  * Updated: Sep 18 2023 with Bootstrap v5.3.2
-  * Template URL: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
 <body>
@@ -50,8 +49,9 @@
 
               <div class="d-flex justify-content-center py-4">
                 <a href="/" class="logo d-flex align-items-center w-auto">
-                  <img src="{{ asset('assets/img/logo.png') }}" alt="">
-                  <span class="d-none d-lg-block">SistemBioskop</span>
+                  <!-- Dynamic Logo and Name -->
+                  <img src="{{ asset('assets/img/'.$loginLogo) }}" alt="Logo">
+                  <span class="d-none d-lg-block"><?= $loginName ?></span>
                 </a>
               </div><!-- End Logo -->
 
@@ -61,8 +61,16 @@
 
                   <div class="pt-4 pb-2">
                     <h5 class="card-title text-center pb-0 fs-4">Login to Your Account</h5>
-                    <p class="text-center small">Enter your username & password to login</p>
+                    <p class="text-center small">Enter your email & password to login</p>
                   </div>
+
+                  <!-- Error/Status Messages -->
+                  <?php if(session('error')) { ?>
+                      <div class="alert alert-danger text-center"><?= session('error') ?></div>
+                  <?php } ?>
+                  <?php if(session('success')) { ?>
+                      <div class="alert alert-success text-center"><?= session('success') ?></div>
+                  <?php } ?>
 
                   <form method="POST" action="/login" class="row g-3">
                     @csrf
@@ -90,11 +98,7 @@
                 </div>
               </div>
 
-              <div class="credits">
-                <!-- All the links in the footer should remain intact. -->
-                <!-- You can delete the links only if you purchased the pro version. -->
-                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
+              <div class="credits text-center">
                 Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
               </div>
 

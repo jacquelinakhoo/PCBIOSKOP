@@ -53,3 +53,7 @@ Route::get('/movie/detail/{id}', [CinemaController::class, 'movieDetail']);
 Route::get('/movie/select-seats/{scheduleId}', [CinemaController::class, 'selectSeats']);
 Route::post('/movie/book', [CinemaController::class, 'processBooking']);
 Route::get('/movie/ticket/{orderId}', [CinemaController::class, 'viewTicket']);
+
+// Admin Settings
+Route::get('/admin/settings', [CinemaController::class, 'adminSettings']);
+Route::post('/admin/settings/edit', [CinemaController::class, 'processEditSettings']);

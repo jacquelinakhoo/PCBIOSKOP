@@ -60,4 +60,5 @@ class DataQuery extends Model
                  ->select('schedules.*', 'studios.StudioName')
                  ->get();
     }
+    
 }

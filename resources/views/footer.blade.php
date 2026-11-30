@@ -1,6 +1,20 @@
+<?php 
+// Fetch settings for the footer
+$queryFooter = new App\Models\DataQuery;
+$footerSettings = $queryFooter->getWhere('settings', ['SettingID' => 1]);
+
+// Safety net
+$footerName = $footerSettings ? $footerSettings->BusinessName : 'CinemaApp';
+$footerOwner = $footerSettings ? $footerSettings->Owner : 'Admin';
+$footerAddress = $footerSettings ? $footerSettings->Address : 'Address';
+?>
+
   <footer id="footer" class="footer">
-    <div class="copyright">
-      &copy; Copyright <strong><span>CinemaApp</span></strong>. All Rights Reserved
+    <div class="copyright text-center">
+      &copy; Copyright <strong><span><?= $footerName ?></span></strong>. All Rights Reserved
+    </div>
+    <div class="credits text-center mt-1">
+      Owned by <strong><?= $footerOwner ?></strong> | <?= $footerAddress ?>
     </div>
   </footer><!-- End Footer -->
 
