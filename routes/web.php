@@ -48,12 +48,15 @@ Route::get('/admin/staff/add', [CinemaController::class, 'addStaff']);
 Route::post('/admin/staff/add', [CinemaController::class, 'processAddStaff']);
 Route::get('/admin/staff/delete/{id}', [CinemaController::class, 'deleteStaff']);
 
+// Admin Settings
+Route::get('/admin/settings', [CinemaController::class, 'adminSettings']);
+Route::post('/admin/settings/edit', [CinemaController::class, 'processEditSettings']);
+
 // Movie Detail & Booking Flow
 Route::get('/movie/detail/{id}', [CinemaController::class, 'movieDetail']);
 Route::get('/movie/select-seats/{scheduleId}', [CinemaController::class, 'selectSeats']);
 Route::post('/movie/book', [CinemaController::class, 'processBooking']);
 Route::get('/movie/ticket/{orderId}', [CinemaController::class, 'viewTicket']);
 
-// Admin Settings
-Route::get('/admin/settings', [CinemaController::class, 'adminSettings']);
-Route::post('/admin/settings/edit', [CinemaController::class, 'processEditSettings']);
+// My Tickets (For all roles)
+Route::get('/my-tickets', [CinemaController::class, 'myTickets']);
