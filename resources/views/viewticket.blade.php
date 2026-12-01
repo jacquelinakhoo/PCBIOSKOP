@@ -23,7 +23,6 @@
               
               <div class="row text-start mb-3">
                   <div class="col-6">
-                      <!-- HIDING THE DB ID: Using the TicketCode as the Order Reference -->
                       <strong>Order Ref:</strong> <?= $order->TicketCode ?><br>
                       <strong>Status:</strong> <span class="badge bg-warning text-dark"><?= $order->OrderStatus ?></span>
                   </div>
@@ -35,9 +34,18 @@
 
               <div class="mb-4">
                   <strong>Seats:</strong><br>
-                  <!-- Using $no here is fine because it's just numbering the seats visually (1, 2, 3) instead of showing SeatsID -->
-                  <?php $no = 1; foreach($details as $d) { ?>
-                      <span class="badge bg-primary fs-6 mb-1">Seat <?= $d->SeatNumber ?></span>
+                  <?php 
+                  // Function to convert the sequential DB number back to Row+Col (e.g., 40 becomes C8)
+                  function getSeatLabel($seatNumber) {
+                      $seatsPerRow = 16;
+                      $rowIndex = floor(($seatNumber - 1) / $seatsPerRow);
+                      $rowLetter = chr(65 + $rowIndex); // 0 = A, 1 = B, etc.
+                      $colNumber = (($seatNumber - 1) % $seatsPerRow) + 1;
+                      return $rowLetter . $colNumber;
+                  }
+
+                  foreach($details as $d) { ?>
+                      <span class="badge bg-primary fs-6 mb-1">Seat <?= getSeatLabel($d->SeatNumber) ?></span>
                   <?php } ?>
               </div>
 

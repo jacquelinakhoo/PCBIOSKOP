@@ -555,10 +555,9 @@ class CinemaController extends Controller
         if (!session('Username')) { return redirect('/'); }
         
         $query = new DataQuery;
-        // Fetch orders for the logged-in user
         $data['orders'] = $query->getUserOrders(session('UserID'));
         
-        return view('mytickets', $data);
+        return view('mytickets', $data); // <--- Must match the file name exactly
     }
 
     public function adminSettings()

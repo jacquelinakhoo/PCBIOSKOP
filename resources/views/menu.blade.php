@@ -14,7 +14,12 @@
           <span>Dashboard</span>
         </a>
       </li>
-
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="/my-tickets">
+          <i class="bi bi-ticket"></i>
+          <span>My Tickets</span>
+        </a>
+      </li>
                   <!-- ADMIN ONLY MENU -->
       <?php if(session('Role') == 'admin') { ?>
       <li class="nav-heading">Admin Master</li>
@@ -51,23 +56,6 @@
         <a class="nav-link collapsed" href="/staff/orders">
           <i class="bi bi-ticket-perforated"></i>
           <span>Scan & Verify Orders</span>
-        </a>
-      </li>
-      <?php } ?>
-
-      <!-- CUSTOMER ONLY MENU -->
-      <?php if(session('Role') == 'customer') { ?>
-      <li class="nav-heading">Customer Menu</li>
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="/customer/movies">
-          <i class="bi bi-camera-reels"></i>
-          <span>Now Showing</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link collapsed" href="/customer/tickets">
-          <i class="bi bi-ticket"></i>
-          <span>My Tickets</span>
         </a>
       </li>
       <?php } ?>
