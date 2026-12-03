@@ -41,6 +41,7 @@
                     <select class="form-select" name="MovieStatus" required>
                         <option value="Now Showing">Now Showing</option>
                         <option value="Coming Soon">Coming Soon</option>
+                        <option value="Ended">Ended</option>
                     </select>
                   </div>
                 </div>

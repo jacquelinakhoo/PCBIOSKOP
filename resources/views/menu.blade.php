@@ -21,6 +21,7 @@
         </a>
       </li>
                   <!-- ADMIN ONLY MENU -->
+      
       <?php if(session('Role') == 'admin') { ?>
       <li class="nav-heading">Admin Master</li>
       <li class="nav-item">
@@ -47,13 +48,20 @@
           <span>Data Staff</span>
         </a>
         </li>
+        <li class="nav-heading">Actions</li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="/staff/scan">
+          <i class="bi bi-ticket-perforated"></i>
+          <span>Scan & Verify Orders</span>
+        </a>
+      </li>
       <?php } ?>
 
       <!-- STAFF ONLY MENU -->
       <?php if(session('Role') == 'staff') { ?>
       <li class="nav-heading">Staff Menu</li>
       <li class="nav-item">
-        <a class="nav-link collapsed" href="/staff/orders">
+        <a class="nav-link collapsed" href="/staff/scan">
           <i class="bi bi-ticket-perforated"></i>
           <span>Scan & Verify Orders</span>
         </a>

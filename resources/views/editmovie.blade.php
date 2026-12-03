@@ -41,6 +41,7 @@
                     <select class="form-select" name="MovieStatus" required>
                         <option value="Now Showing" <?php if($movie->MovieStatus == 'Now Showing') echo 'selected'; ?>>Now Showing</option>
                         <option value="Coming Soon" <?php if($movie->MovieStatus == 'Coming Soon') echo 'selected'; ?>>Coming Soon</option>
+                        <option value="Ended" <?php if($movie->MovieStatus == 'Ended') echo 'selected'; ?>>Ended</option>
                     </select>
                   </div>
                 </div>

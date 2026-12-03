@@ -60,3 +60,7 @@ Route::get('/movie/ticket/{orderId}', [CinemaController::class, 'viewTicket']);
 
 // My Tickets (For all roles)
 Route::get('/my-tickets', [CinemaController::class, 'myTickets']);
+
+// Staff Scan & Verify
+Route::get('/staff/scan', [CinemaController::class, 'scanPage']);
+Route::post('/staff/scan', [CinemaController::class, 'processScan']);

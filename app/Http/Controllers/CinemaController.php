@@ -436,33 +436,37 @@ class CinemaController extends Controller
 
         // ================= MOVIE BOOKING FLOW =================
 
-    public function movieDetail(Request $request, $id)
+        public function movieDetail(Request $request, $id)
     {
         if (!session('Username')) { return redirect('/'); }
         
         $query = new DataQuery;
         $data['movie'] = $query->getWhere('movies', ['MovieID' => $id]);
         
-        // 1. Get all available dates for this movie
         $data['dates'] = $query->getMovieDate($id);
         
-        // 2. Determine selected date (from URL, or default to the first date)
         $selectedDate = $request->input('date');
+        
+        // SAFETY NET: If they try to select a past date via URL, send them back
+        if ($selectedDate && $selectedDate < date('Y-m-d')) {
+            return redirect()->intended('/movie/detail/' . $id)->with('error', 'That date has already passed.');
+        }
+
         if (!$selectedDate && count($data['dates']) > 0) {
             $selectedDate = $data['dates'][0]->ShowDate;
         }
         
         $data['selectedDate'] = $selectedDate;
         
-        // 3. Get schedules for that specific date
         if ($selectedDate) {
             $data['schedules'] = $query->getSchedulesByDate($id, $selectedDate);
         } else {
-            $data['schedules'] = []; // Empty array if no dates exist
+            $data['schedules'] = []; 
         }
         
         return view('moviedetail', $data); 
     }
+    
     public function selectSeats($scheduleId)
     {
         if (!session('Username')) { return redirect('/'); }
@@ -531,7 +535,7 @@ class CinemaController extends Controller
         return redirect()->intended('/movie/ticket/' . $orderId)->with('success', 'Ticket booked successfully!');
     }
 
-    public function viewTicket($orderId)
+        public function viewTicket($orderId)
     {
         if (!session('Username')) { return redirect('/'); }
         
@@ -540,7 +544,9 @@ class CinemaController extends Controller
         $data['schedule'] = $query->getWhere('schedules', ['ScheduleID' => $data['order']->ScheduleID]);
         $data['movie'] = $query->getWhere('movies', ['MovieID' => $data['schedule']->MovieID]);
         
-        // Get the seats for this order using a manual join
+        // ADD THIS LINE: Fetch the studio
+        $data['studio'] = $query->getWhere('studios', ['StudioID' => $data['schedule']->StudioID]);
+        
         $data['details'] = DB::table('orderdetails')
                              ->join('seats', 'orderdetails.SeatsID', '=', 'seats.SeatsID')
                              ->where('orderdetails.OrderID', $orderId)
@@ -607,5 +613,43 @@ class CinemaController extends Controller
         $query->updateRecord('settings', ['SettingID' => 1], $settingsData);
 
         return redirect()->intended('/admin/settings')->with('success', 'Settings updated successfully!');
+    }
+
+        // ================= STAFF SCANNER =================
+
+    public function scanPage()
+    {
+        // Allow both staff and admin to access this page
+        if (session('Role') != 'staff' && session('Role') != 'admin') { return redirect('/'); }
+        return view('scan');
+    }
+
+    public function processScan(Request $request)
+    {
+        if (session('Role') != 'staff' && session('Role') != 'admin') { return redirect('/'); }
+        
+        $request->validate([
+            'TicketCode' => 'required'
+        ]);
+
+        $ticketCode = $request->input('TicketCode');
+        $query = new DataQuery;
+
+        // 1. Find the order by Ticket Code
+        $order = $query->getWhere('orders', ['TicketCode' => $ticketCode]);
+
+        if (!$order) {
+            return redirect()->intended('/staff/scan')->with('error', 'Ticket code not found!');
+        }
+
+        // 2. Check if it's already paid
+        if ($order->OrderStatus == 'Paid') {
+            return redirect()->intended('/staff/scan')->with('error', 'This ticket has already been scanned and paid!');
+        }
+
+        // 3. Update the status to Paid
+        $query->updateRecord('orders', ['OrderID' => $order->OrderID], ['OrderStatus' => 'Paid']);
+
+        return redirect()->intended('/staff/scan')->with('success', 'Ticket ' . $ticketCode . ' successfully validated and marked as Paid!');
     }
 }

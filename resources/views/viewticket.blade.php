@@ -24,7 +24,9 @@
               <div class="row text-start mb-3">
                   <div class="col-6">
                       <strong>Order Ref:</strong> <?= $order->TicketCode ?><br>
+                      <strong>Studio:</strong> <?= $studio->StudioName ?> <br>
                       <strong>Status:</strong> <span class="badge bg-warning text-dark"><?= $order->OrderStatus ?></span>
+                      
                   </div>
                   <div class="col-6 text-end">
                       <strong>Total Price:</strong><br>

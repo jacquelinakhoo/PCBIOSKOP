@@ -60,24 +60,35 @@ class DataQuery extends Model
                  ->get();
     }
 
-    public function getMovieDate($movieId)
+        public function getMovieDate($movieId)
     {
+        $today = date('Y-m-d'); // Gets today's date (e.g., 2026-11-24)
+
         return DB::table('schedules')
                  ->where('MovieID', $movieId)
+                 ->where('ShowDate', '>=', $today) // <--- ADD THIS LINE
                  ->select('ShowDate')
                  ->distinct()
                  ->orderBy('ShowDate', 'asc')
                  ->get();
     }
 
-    public function getSchedulesByDate($movieId, $date)
+        public function getSchedulesByDate($movieId, $date)
     {
-        return DB::table('schedules')
+        $currentTime = date('H:i:s');
+        $today = date('Y-m-d');
+
+        $query = DB::table('schedules')
                  ->join('studios', 'schedules.StudioID', '=', 'studios.StudioID')
                  ->where('schedules.MovieID', $movieId)
-                 ->where('schedules.ShowDate', $date)
-                 ->select('schedules.*', 'studios.StudioName')
-                 ->get();
+                 ->where('schedules.ShowDate', $date);
+
+        // If they selected today, only show times that haven't passed yet
+        if ($date == $today) {
+            $query->where('schedules.ShowTime', '>=', $currentTime);
+        }
+
+        return $query->select('schedules.*', 'studios.StudioName')->get();
     }
 
     public function getUserOrders($userId)
